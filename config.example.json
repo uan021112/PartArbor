@@ -1,0 +1,8 @@
+{
+  "replica_root": "data/replica",
+  "tnt_root": "data/tanks-and-temples",
+  "scannetpp_root": "data/scannetpp",
+  "buildingnet_benchmark_root": "data/buildingnet/benchmark",
+  "upload_dir": "uploads",
+  "benchmark_dir": "outputs/benchmarks"
+}

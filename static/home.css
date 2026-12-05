@@ -1,0 +1,110 @@
+.home-body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(180deg, #eef5fb 0%, #dfeaf4 100%);
+}
+
+.home-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px 56px;
+}
+
+.home-hero {
+  margin-bottom: 28px;
+}
+
+.home-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(11, 132, 243, 0.1);
+  color: #0b84f3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-hero h1 {
+  margin: 0 0 12px;
+  font-size: 40px;
+  line-height: 1.05;
+}
+
+.home-intro {
+  max-width: 720px;
+  margin: 0;
+  color: #5e7287;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #d5e2ee;
+  border-radius: 18px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 36px rgba(19, 45, 78, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-2px);
+  border-color: #9bc9f4;
+  box-shadow: 0 18px 42px rgba(19, 45, 78, 0.12);
+}
+
+.home-card.accent {
+  background:
+    linear-gradient(180deg, rgba(11, 132, 243, 0.08) 0%, rgba(255, 255, 255, 0.96) 34%),
+    rgba(255, 255, 255, 0.95);
+}
+
+.home-card-tag {
+  margin-bottom: 12px;
+  color: #6c8093;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.home-card h2 {
+  margin: 0 0 10px;
+  font-size: 26px;
+}
+
+.home-card p {
+  margin: 0 0 18px;
+  color: #62778c;
+  line-height: 1.65;
+}
+
+.home-card-link {
+  display: inline-block;
+  color: #0b84f3;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero h1 {
+    font-size: 32px;
+  }
+}

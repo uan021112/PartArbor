@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Benchmark Generator</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/benchmark.css" />
+  </head>
+  <body class="benchmark-body">
+    <div id="benchmarkApp" class="benchmark-app">
+      <aside class="panel benchmark-panel">
+        <a class="workspace-link" href="/">← Workspaces</a>
+        <h1>Benchmark Generator</h1>
+
+        <details class="menu-section" open>
+          <summary>Choose a scene</summary>
+          <div class="section-body">
+            <div class="row benchmark-column">
+              <label class="label" for="sceneSelect">Scene</label>
+              <select id="sceneSelect"></select>
+            </div>
+            <div class="row">
+              <button id="loadSceneBtn">Load scene</button>
+              <button id="refreshScenesBtn">Refresh</button>
+            </div>
+            <div id="sceneMeta" class="info-block">No scene loaded.</div>
+          </div>
+        </details>
+
+        <details class="menu-section" open>
+          <summary>Current query</summary>
+          <div class="section-body">
+            <div class="row benchmark-column">
+              <label class="label" for="queryNameInput">Name</label>
+              <input id="queryNameInput" type="text" placeholder="Optional, e.g. bed-side-1" />
+            </div>
+            <div class="row">
+              <button id="newQueryBtn">New query</button>
+              <button id="saveDraftBtn">Save draft</button>
+            </div>
+            <div class="row">
+              <button id="clearQueryBtn">Clear query</button>
+              <button id="archiveQueryBtn">Finish and archive</button>
+            </div>
+            <div class="row benchmark-column">
+              <label class="label" for="benchmarkNameInput">Benchmark name</label>
+              <input id="benchmarkNameInput" type="text" placeholder="Optional; defaults to scene name" />
+            </div>
+            <div class="row">
+              <button id="exportBenchmarkBtn">Export benchmark</button>
+            </div>
+            <div id="benchmarkList" class="list-block empty">No exported benchmarks.</div>
+          </div>
+        </details>
+
+        <details class="menu-section" open>
+          <summary>View selection</summary>
+          <div class="section-body">
+            <div class="mode-tabs">
+              <button id="manualModeTab" class="mode-tab active" data-mode="manual">Manual</button>
+              <button id="autoModeTab" class="mode-tab" data-mode="auto">Automatic</button>
+            </div>
+            <div id="manualModeControls">
+              <div class="row">
+                <button id="prevFrameBtn">Previous</button>
+                <button id="nextFrameBtn">Next</button>
+              </div>
+              <div class="row">
+                <button id="addFrameBtn">Add to query</button>
+                <button id="removeFrameBtn">Remove from query</button>
+              </div>
+              <div class="row">
+                <button id="setAnchorBtn">Set as anchor</button>
+                <button id="recomputeBtn">Recompute parts</button>
+              </div>
+              <div class="row benchmark-column">
+                <label class="label" for="jumpFrameInput">Jump to frame</label>
+                <div class="inline-row">
+                  <input id="jumpFrameInput" type="number" min="0" step="1" placeholder="frame idx" />
+                  <button id="jumpFrameBtn">Go</button>
+                </div>
+              </div>
+              <div class="info-block">
+                <div id="currentFrameText">Frame: -</div>
+                <div class="shortcut-list">
+                  <div>← Previous</div>
+                  <div>→ Next</div>
+                  <div>↓ Add to query</div>
+                  <div>↑ Remove from query</div>
+                </div>
+              </div>
+            </div>
+            <div id="autoModeControls" style="display: none;">
+              <div class="row benchmark-column">
+                <label class="label" for="viewCountInput">Number of views</label>
+                <input id="viewCountInput" type="number" min="1" max="50" step="1" value="8" />
+              </div>
+              <div class="row">
+                <button id="autoSelectBtn">Select views</button>
+              </div>
+              <div class="info-block">
+                <div>Click the image to set a query point, then select views.</div>
+                <div id="autoSelectStatus"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-section" open>
+          <summary>Query history</summary>
+          <div class="section-body">
+            <div class="history-subtitle">Drafts</div>
+            <div id="draftList" class="list-block empty">No drafts.</div>
+            <div class="history-subtitle">Archived</div>
+            <div id="archiveList" class="list-block empty">No archived queries.</div>
+          </div>
+        </details>
+
+        <details class="menu-section" open>
+          <summary>Status</summary>
+          <div class="section-body">
+            <p id="benchmarkStatus">Choose a scene to begin.</p>
+          </div>
+        </details>
+      </aside>
+
+      <main class="benchmark-main">
+        <section class="frame-toolbar">
+          <button id="toolbarPrevBtn">Previous</button>
+          <button id="toolbarNextBtn">Next</button>
+          <button id="toolbarAddBtn">Add to query</button>
+          <button id="toolbarRemoveBtn">Remove from query</button>
+          <button id="toolbarAnchorBtn">Set as anchor</button>
+          <span id="frameStateBadge" class="frame-badge">Not loaded</span>
+        </section>
+
+        <section class="frame-viewer">
+          <div class="frame-stage">
+            <img id="frameImage" alt="current frame" />
+            <div id="queryPointMarker" class="query-point-marker hidden"></div>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="thumb-panel">
+            <div class="panel-title">Selected views</div>
+            <div id="selectedFramesStrip" class="thumb-strip empty">No views selected for this query.</div>
+          </div>
+          <div class="result-panel">
+            <div class="panel-title">Query result</div>
+            <div id="resultMeta" class="info-block">Choose a scene and click a visible part in the image.</div>
+            <div id="matchedPartsList" class="list-block empty">No matching parts.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/benchmark.js"></script>
+  </body>
+</html>

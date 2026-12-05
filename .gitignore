@@ -1,0 +1,27 @@
+# Local settings, data, uploads and generated results
+config.local.json
+.env
+.env.*
+data/
+uploads/
+outputs/
+*.session.json
+# Python / editor / agent state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+.codex/
+.agents/
+.omc/
+.omx/
+/dist/
+/build/
+*.egg-info/

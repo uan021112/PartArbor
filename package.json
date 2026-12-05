@@ -1,0 +1,10 @@
+{
+  "name": "pars3r-annotation-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.js",
+    "check": "node --check static/main.js && node --check static/benchmark.js && node --check static/spatial-index-worker.js"
+  },
+  "engines": { "node": ">=20" }
+}

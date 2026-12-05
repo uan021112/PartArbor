@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Annotator - Brush/Lasso</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/static/vendor/three/build/three.module.js",
+          "three/addons/": "/static/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="panel">
+        <a class="workspace-link" href="/">← Workspaces</a>
+        <h1>3D Hierarchical Annotator</h1>
+
+        <details class="menu-section" open>
+          <summary>Load geometry</summary>
+          <div class="section-body">
+            <div class="row">
+              <label class="label">Local file</label>
+              <input id="localFileInput" type="file" accept=".obj,.stl,.ply,.pcd,.glb,.gltf" />
+            </div>
+            <div class="row">
+              <label class="label" for="modelIdInput">model_id</label>
+              <input id="modelIdInput" type="text" placeholder="example_model.glb" />
+            </div>
+            <div class="row">
+              <label class="label" for="typeIdInput">type_id</label>
+              <input id="typeIdInput" type="text" placeholder="000-000" value="000-000" />
+            </div>
+            <div class="row">
+              <button id="uploadBtn">Upload and load</button>
+            </div>
+          </div>
+        </details>
+
+<details class="menu-section" open>
+          <summary>Tools</summary>
+          <div class="section-body">
+            <div class="row">
+              <button id="activateViewToolBtn">Navigate</button>
+              <button id="activateBrushToolBtn">Brush</button>
+              <button id="activateLassoToolBtn">Lasso</button>
+            </div>
+            <div class="row">
+              <label for="brushRadius">Radius</label>
+              <input id="brushRadius" type="range" min="4" max="80" step="1" value="24" />
+              <span id="brushRadiusValue">24</span>
+            </div>
+            <div class="row">
+              <label for="pointSizeSlider">Point size</label>
+              <input id="pointSizeSlider" type="range" min="0.001" max="0.05" step="0.001" value="0.01" />
+              <span id="pointSizeValue">0.010</span>
+            </div>
+            <div class="row">
+              <label>
+                <input id="addMode" type="radio" name="editMode" checked /> Add
+              </label>
+              <label>
+                <input id="removeMode" type="radio" name="editMode" /> Erase
+              </label>
+            </div>
+            <div class="row">
+              <button id="clearSelectionBtn">Clear selection</button>
+              <button id="importSelectionBtn">Import indices</button>
+              <button id="exportSelectionBtn">Export selection</button>
+              <input id="importSelectionInput" type="file" accept=".json,application/json" hidden />
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-section" open>
+          <summary>Part hierarchy</summary>
+          <div class="section-body">
+            <div class="group-title">Structure</div>
+            <div class="row">
+              <button id="stashSelectionBtn">Save as leaf</button>
+              <button id="createGroupBtn">New group</button>
+              <button id="clearStashBtn">Clear hierarchy</button>
+            </div>
+            <div class="row">
+              <button id="collapseAllGroupsBtn">Collapse all</button>
+              <button id="expandAllGroupsBtn">Expand all</button>
+            </div>
+            <div class="group-title">Reorder</div>
+            <div class="row">
+              <button id="moveNodeUpBtn">Move up</button>
+              <button id="moveNodeDownBtn">Move down</button>
+              <button id="indentNodeBtn">Indent</button>
+              <button id="outdentNodeBtn">Outdent</button>
+            </div>
+            <div class="group-title">Import / export</div>
+            <div class="row">
+              <button id="uploadTreeBtn">Import hierarchy</button>
+              <button id="downloadTreeBtn">Export hierarchy</button>
+              <input id="uploadTreeInput" type="file" accept=".json,application/json" hidden />
+            </div>
+            <div class="group-title">Visualize</div>
+            <div class="row">
+              <button id="visualizeNodeBtn">Visualize selected</button>
+              <button id="explodeNodeBtn">Explode selected</button>
+            </div>
+            <div id="stashTree" class="stash-tree">
+              <p class="stash-empty">No parts yet.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-section" open>
+          <summary>Status</summary>
+          <div class="section-body">
+            <p id="statusText">Load a mesh or point cloud to begin.</p>
+            <p id="selectedCount">Selected: 0</p>
+          </div>
+        </details>
+
+        <p class="tips">
+          Use the left mouse button with the selected tool. Hold Ctrl to navigate while brushing or using the lasso. Ctrl+Z undoes selection changes. Export the hierarchy to save your annotation.
+        </p>
+      </aside>
+      <div id="panelResizer" class="panel-resizer" title="Drag to resize the panel"></div>
+
+      <main>
+        <canvas id="threeCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+        <div id="viewportOrientationWidget" class="viewport-orient-widget">
+          <div class="widget-title">Orientation</div>
+          <div class="widget-tip">Drag the rotation rings to adjust orientation.</div>
+          <div class="camera-speed-row">
+            <label for="cameraSpeedSlider">Move speed</label>
+            <input id="cameraSpeedSlider" type="range" min="0.2" max="4.0" step="0.1" value="1.0" />
+            <span id="cameraSpeedValue">1.0x</span>
+          </div>
+          <div class="world-orient-actions">
+            <button id="toggleOrientationGizmoBtn" type="button">Hide gizmo</button>
+            <button id="worldRotateResetBtn" type="button">Reset orientation</button>
+          </div>
+        </div>
+        <div id="brushCircle"></div>
+      </main>
+    </div>
+
+    <script type="module" src="/static/main.js"></script>
+  </body>
+</html>
