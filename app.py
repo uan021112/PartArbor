@@ -1498,7 +1498,7 @@ def load_ply_xyz_ascii(ply_path: Path) -> np.ndarray:
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description="3D hierarchical annotation and benchmark generation")
+    parser = argparse.ArgumentParser(description="PartArbor: Hierarchical 3D Annotation and Benchmark Construction")
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (default: localhost)")
     parser.add_argument("--port", type=int, default=8001)
     parser.add_argument("--debug", action="store_true", help="Enable Flask's development debugger")

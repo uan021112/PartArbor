@@ -1,4 +1,6 @@
-# ParS3R Annotation Tools
+# PartArbor
+
+**Hierarchical 3D Annotation and Benchmark Construction**
 
 Browser-based tools for **3D hierarchical part annotation** and **multi-view benchmark generation**, prepared as companion tooling for ParS3R.
 

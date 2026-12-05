@@ -1,5 +1,7 @@
 {
-  "name": "pars3r-annotation-tools",
+  "name": "partarbor",
+  "description": "Hierarchical 3D Annotation and Benchmark Construction",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
